@@ -41,7 +41,7 @@ func TestImportConfigFromFile_ValidJSON(t *testing.T) {
 	tmp := t.TempDir()
 	chdirForTest(t, tmp)
 
-	data := []byte(`{"user_agent":"test-agent","data_path":"./cards.json","image_dir":"./img","image_base_path":"/assets","image_width":240,"rating":4,"page_title":"page","comment":"memo","release_date":"2026-07-17","force_http11":true}`)
+	data := []byte(`{"user_agent":"test-agent","data_path":"./cards.json","image_dir":"./img","image_base_path":"/assets","image_width":240,"rating":4,"page_title":"page","comment":"memo","release_date":"2026-07-17","force_http11":true,"no_download_image":true}`)
 	if err := os.WriteFile(configFile, data, 0o600); err != nil {
 		t.Fatalf("WriteFile(%q) error = %v", configFile, err)
 	}
@@ -80,6 +80,9 @@ func TestImportConfigFromFile_ValidJSON(t *testing.T) {
 	}
 	if cfg.ForceHTTP11 != true {
 		t.Errorf("ForceHTTP11 = %v, want %v", cfg.ForceHTTP11, true)
+	}
+	if cfg.NoDownloadImage != true {
+		t.Errorf("NoDownloadImage = %v, want %v", cfg.NoDownloadImage, true)
 	}
 }
 
